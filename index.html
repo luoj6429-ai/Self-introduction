@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>马哥 · 个人介绍</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #E07A5F;
+            --secondary: #3D405B;
+            --accent: #81B29A;
+            --background: #F4F1DE;
+            --text: #2D3436;
+            --text-light: #636E72;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 24px;
+            background: linear-gradient(180deg, var(--background) 0%, #EDE8D5 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(129, 178, 154, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(224, 122, 95, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            margin: 0 auto 32px;
+            box-shadow: 0 20px 60px rgba(224, 122, 95, 0.3);
+        }
+
+        .hero h1 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 56px;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 16px;
+            letter-spacing: 4px;
+        }
+
+        .hero .tagline {
+            font-size: 20px;
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 24px;
+            letter-spacing: 2px;
+        }
+
+        .hero .slogan {
+            font-size: 24px;
+            color: var(--text-light);
+            font-weight: 300;
+            margin-bottom: 40px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            padding: 12px 24px;
+            background: white;
+            border-radius: 50px;
+            color: var(--secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 36px;
+            color: var(--secondary);
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-text {
+            font-size: 18px;
+            line-height: 2;
+            color: var(--text);
+        }
+
+        /* Timeline Section */
+        .timeline {
+            background: var(--background);
+        }
+
+        .timeline-container {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+            text-align: right;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 24px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        .timeline-date {
+            font-size: 14px;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .timeline-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 20px;
+            color: var(--secondary);
+            margin-bottom: 8px;
+        }
+
+        .timeline-desc {
+            font-size: 15px;
+            color: var(--text-light);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 4px solid var(--background);
+            z-index: 1;
+        }
+
+        /* Skills Section */
+        .skills {
+            background: white;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background: var(--background);
+            padding: 40px 32px;
+            border-radius: 24px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 20px;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .skill-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 22px;
+            color: var(--secondary);
+            margin-bottom: 16px;
+        }
+
+        .skill-desc {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* Courses Section */
+        .courses {
+            background: linear-gradient(135deg, var(--secondary) 0%, #2D3142 100%);
+            color: white;
+        }
+
+        .courses .section-title {
+            color: white;
+        }
+
+        .courses .section-title::after {
+            background: var(--accent);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .course-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 36px;
+            border-radius: 20px;
+            transition: all 0.4s ease;
+        }
+
+        .course-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .course-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: var(--accent);
+            color: var(--secondary);
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 50px;
+            margin-bottom: 16px;
+        }
+
+        .course-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .course-desc {
+            font-size: 15px;
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            background: var(--background);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .portfolio-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+            transition: all 0.4s ease;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .portfolio-image {
+            height: 180px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .portfolio-content {
+            padding: 28px;
+        }
+
+        .portfolio-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 20px;
+            color: var(--secondary);
+            margin-bottom: 12px;
+        }
+
+        .portfolio-desc {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Cases Section */
+        .cases {
+            background: white;
+        }
+
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .case-card {
+            background: var(--background);
+            padding: 28px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .case-card:hover {
+            background: var(--accent);
+        }
+
+        .case-card:hover .case-icon {
+            background: white;
+        }
+
+        .case-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(224, 122, 95, 0.2);
+            border-radius: 12px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .case-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(180deg, #EDE8D5 0%, var(--background) 100%);
+            text-align: center;
+        }
+
+        .contact-intro {
+            font-size: 20px;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-platforms {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+
+        .contact-platform {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 28px;
+            background: white;
+            border-radius: 60px;
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .contact-platform:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            background: var(--primary);
+            color: white;
+        }
+
+        .contact-cta {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 28px;
+            color: var(--secondary);
+        }
+
+        .contact-cta span {
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px;
+            text-align: center;
+            background: var(--secondary);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .skills-grid,
+            .portfolio-grid,
+            .cases-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-container::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(odd) {
+                flex-direction: column;
+                text-align: left;
+                padding-left: 50px;
+            }
+
+            .timeline-content {
+                width: 100%;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            section {
+                padding: 60px 0;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .skills-grid,
+            .portfolio-grid,
+            .cases-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+        }
+
+        /* 滚动动画 */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-on-scroll.fade-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .animate-on-scroll.fade-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .animate-on-scroll.fade-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .animate-on-scroll.fade-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* 延迟动画 */
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+
+        /* Hero 专用动画 */
+        .hero-content {
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .avatar {
+            animation: scaleIn 0.8s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .social-links a {
+            opacity: 0;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .social-links a:nth-child(1) { animation-delay: 0.6s; }
+        .social-links a:nth-child(2) { animation-delay: 0.7s; }
+        .social-links a:nth-child(3) { animation-delay: 0.8s; }
+        .social-links a:nth-child(4) { animation-delay: 0.9s; }
+        .social-links a:nth-child(5) { animation-delay: 1.0s; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* 时间线动画 */
+        .timeline-item {
+            opacity: 0;
+        }
+
+        .timeline-item.visible {
+            animation: slideInLeft 0.6s ease forwards;
+        }
+
+        .timeline-item:nth-child(odd).visible {
+            animation: slideInRight 0.6s ease forwards;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* 数字跳动效果 */
+        .highlight-number {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .highlight-number:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <img src="avatar.jpg" alt="马哥" class="avatar" style="object-fit: cover;">
+            <h1>马哥</h1>
+            <p class="tagline">马哥 · 10年电商老兵 · AI副业导师</p>
+            <p class="slogan">用AI为你的职场和副业赋能</p>
+            <div class="social-links">
+                <a href="#">小红书</a>
+                <a href="#">B站</a>
+                <a href="#">公众号</a>
+                <a href="#">YouTube</a>
+                <a href="#">抖音</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">关于马哥</h2>
+            <div class="about-content animate-on-scroll delay-1">
+                <p class="about-text">
+                    10年电商老兵，从工厂车间到电商总监，操盘过<span style="color: var(--primary); font-weight: 600;">2000万 GMV</span> 的实战派。
+                    <br><br>
+                    转型知识付费后，专注教会职场人用AI开启副业，目前已助力<span style="color: var(--accent); font-weight: 600;">300+学员</span>打造稳定收入体系。
+                    <br><br>
+                    不讲空理论，只分享砸出来的实战经验。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">工作经历</h2>
+            <div class="timeline-container">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2014 - 2018</div>
+                        <div class="timeline-title">电商运营</div>
+                        <div class="timeline-desc">从工厂车间起步，一路摸爬滚打进入电商行业</div>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2018 - 2022</div>
+                        <div class="timeline-title">电商总监</div>
+                        <div class="timeline-desc">带领团队，操盘2000万 GMV，见证增长奇迹</div>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2022 - 至今</div>
+                        <div class="timeline-title">知识付费 / AI教学</div>
+                        <div class="timeline-desc">转型自媒体，专注AI应用教学，助力学员副业变现</div>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">核心技能</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">🔬</div>
+                    <h3 class="skill-title">商业诊疗</h3>
+                    <p class="skill-desc">一眼看穿学员在"产品与人群匹配"上的致命漏洞，手把手带你重新找准靶心</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🧪</div>
+                    <h3 class="skill-title">流量炼金术</h3>
+                    <p class="skill-desc">极度擅长抓取竞品差评、搜索长尾词，用短视频前3秒放大情绪痛点</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🤖</div>
+                    <h3 class="skill-title">AI效率系统</h3>
+                    <p class="skill-desc">运用AI梳理SOP，打造带有温度的"数字分身"，解放双手高效变现</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">服务产品</h2>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <span class="course-badge">热门课程</span>
+                    <h3 class="course-title">AI副业实战训练营</h3>
+                    <p class="course-desc">8周系统学习，从0到1用AI开启你的副业之路</p>
+                </div>
+                <div class="course-card">
+                    <span class="course-badge">流量必备</span>
+                    <h3 class="course-title">短视频流量变现班</h3>
+                    <p class="course-desc">聚焦流量获取与变现闭环，手把手教你做流量印钞机</p>
+                </div>
+                <div class="course-card">
+                    <span class="course-badge">系统课</span>
+                    <h3 class="course-title">一人公司变现系统课</h3>
+                    <p class="course-desc">完整的个人IP打造与变现系统，小白也能上手</p>
+                </div>
+                <div class="course-card">
+                    <span class="course-badge">前沿技术</span>
+                    <h3 class="course-title">AI数字分身搭建课</h3>
+                    <p class="course-desc">用AI打造你的数字员工，解放双手高效变现</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">项目作品集</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-card">
+                    <div class="portfolio-image">🏆</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">学员训练营项目</h3>
+                        <p class="portfolio-desc">成功交付5期AI副业实战训练营，累计学员300+，学员月收入最高达2万+</p>
+                    </div>
+                </div>
+                <div class="portfolio-card">
+                    <div class="portfolio-image">📺</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">短视频矩阵项目</h3>
+                        <p class="portfolio-desc">打造多个短视频账号矩阵，单月引流私域1000+精准用户</p>
+                    </div>
+                </div>
+                <div class="portfolio-card">
+                    <div class="portfolio-image">💼</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">企业内训项目</h3>
+                        <p class="portfolio-desc">为3家企业提供AI应用内训，帮助团队提升300%工作效率</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cases Section -->
+    <section class="cases">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">案例集</h2>
+            <div class="cases-grid">
+                <div class="case-card">
+                    <div class="case-icon">📝</div>
+                    <h3 class="case-title">AI写作技巧手册</h3>
+                </div>
+                <div class="case-card">
+                    <div class="case-icon">🎬</div>
+                    <h3 class="case-title">短视频脚本库</h3>
+                </div>
+                <div class="case-card">
+                    <div class="case-icon">🧠</div>
+                    <h3 class="case-title">电商选品思维导图</h3>
+                </div>
+                <div class="case-card">
+                    <div class="case-icon">❓</div>
+                    <h3 class="case-title">学员问答精选</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">联系方式</h2>
+            <p class="contact-intro animate-on-scroll delay-1">无论你是想学习AI技能，还是想开启副业之路，都欢迎和我交流</p>
+            <div class="contact-platforms">
+                <a href="#" class="contact-platform">小红书 · 马哥赢创</a>
+                <a href="#" class="contact-platform">B站 · 马哥赢创</a>
+                <a href="#" class="contact-platform">公众号 · 马哥赢创</a>
+                <a href="#" class="contact-platform">YouTube · 马哥赢创</a>
+                <a href="#" class="contact-platform">抖音 · 马哥赢创</a>
+            </div>
+            <p class="contact-cta">扫码关注 <span>马哥赢创</span>，开启你的AI副业之旅</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2024 马哥赢创 · 用AI为你的职场和副业赋能</p>
+    </footer>
+
+    <script>
+        // 滚动动画 Intersection Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // 观察所有需要动画的元素
+        document.querySelectorAll('.animate-on-scroll, .timeline-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Hero 内容动画完成后的回调
+        document.querySelector('.hero-content').addEventListener('animationend', () => {
+            document.querySelectorAll('.social-links a').forEach((link, index) => {
+                link.style.opacity = '1';
+            });
+        });
+    </script>
+</body>
+</html>
